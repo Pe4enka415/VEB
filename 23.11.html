@@ -28,34 +28,33 @@
     <div class="circle_green" id="green">
     </div>
     <script>
-      const red = document.gerElementById('red');
-      const yellow = document.gerElementById('yellow');
-      const green = document.gerElementById('green');
+  const red = document.getElementById('red');
+  const yellow = document.getElementById('yellow');
+  const green = document.getElementById('green');
 
-      function turnOffAll()
-      {
-        red.style.background = '#333';
-        yellow.style.background = '#333';
-        green.style.background = '#333';
-      }
+  function turnOffAll() {
+    red.style.backgroundColor = '#333';
+    yellow.style.backgroundColor = '#333';
+    green.style.backgroundColor = '#333';
+  }
 
-      function trafficLight()
-      {
+  function trafficLight() {
+    turnOffAll();
+    red.style.backgroundColor = 'red';
+    setTimeout(() => {
+      turnOffAll();
+      yellow.style.backgroundColor = 'yellow';
+      setTimeout(() => {
         turnOffAll();
-        red.style.backgroundColor = 'red';
-        Settimeout(function() {
-          turnOffAll();
-          yellow.style.backgroundColor = 'yellow';
-          Settimeout(function() {
-            turnOffAll();
-            green.style.backgroundColor = 'green';
-            Settimeout(function() {
-              trafficLigth();
-            }, 2000);
-          }, 1000);
+        green.style.backgroundColor = 'green';
+        setTimeout(() => {
+          trafficLight();
         }, 2000);
-      }
-      trafficLight();
-    </script>
+      }, 1000);
+    }, 2000);
+  }
+
+  trafficLight();
+</script>
   </body>
 </html>
