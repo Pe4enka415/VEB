@@ -42,9 +42,6 @@
     <script>
         let orders = [];
         let total = 0;
-		
-		        document.getElementById('orderForm').onsubmit = function(e) {
-            e.preventDefault();
             
             let order = {
                 name: document.getElementById('customerName').value,
@@ -75,7 +72,6 @@
             html += '<div class="total">Общая стоимость: ' + total + ' руб.</div>';
             
             document.getElementById('result').innerHTML = html;
-            this.reset();
         };
     </script>
 </body>
